@@ -1,0 +1,122 @@
+
+<div style="padding:1rem 0;font-family:var(--font-mono);font-size:13px;color:var(--color-text-primary);line-height:1.7">
+<div style="background:var(--color-background-secondary);border:1px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.5rem">
+<div style="color:var(--color-text-secondary);font-size:11px;margin-bottom:1rem">TOUCHDESIGNER_MCP_BRIEFING.md — click Copy to get the full file</div>
+<pre style="white-space:pre-wrap;font-size:12px;color:var(--color-text-primary);margin:0;line-height:1.8"># TouchDesigner MCP Server — Project Briefing
+
+## Who is this for
+Francisco is a musician and visual artist who works with TouchDesigner
+for live audiovisual performances. He wants to control TouchDesigner
+entirely through Claude using an MCP server, describing ideas in natural
+language and having Claude build the TD network in real time.
+
+## Vision
+Build a professional, avant-garde MCP server that acts as a full
+creative agent inside TouchDesigner. The goal is not just remote
+control — it is an AI creative collaborator that understands
+TouchDesigner deeply and can architect complex audiovisual systems
+from natural language descriptions.
+
+## Architecture
+- MCP server written in Python (FastMCP or raw MCP SDK)
+- Connects to TouchDesigner via Banana API / iTRAP (port 29980)
+- Also supports direct Python execution via Web DAT on port 9980
+- Claude connects to this MCP server as a tool layer
+
+## Required Tools (14 minimum)
+
+1. get_project_info — get full OP tree, network structure, stats
+2. create_operator — create any OP (TOP/CHOP/SOP/DAT/MAT/COMP)
+3. set_parameter — set any parameter on any OP by path
+4. get_parameter — read current parameter value from any OP
+5. connect_nodes — wire outputs to inputs between operators
+6. disconnect_nodes — remove connections between operators
+7. delete_operator — remove an OP from the network
+8. execute_python — run arbitrary Python code inside TouchDesigner
+9. get_performance — get FPS, cook times, GPU/CPU stats
+10. save_project — save the current .toe file
+11. setup_audio_reactive — build a full audio-reactive CHOP network
+12. setup_streamdiffusion — configure StreamDiffusion pipeline in TD
+13. apply_glsl_shader — inject GLSL shader code into a GLSL TOP
+14. build_network_from_description — high-level: describe a visual
+    system in words, Claude architects the full node network
+
+## Cutting-edge integrations to support
+
+- StreamDiffusion (real-time AI image generation at 50+ FPS)
+- YOLO v8 (person/object detection via camera feed)
+- Depth Anything V2 (depth estimation for spatial mapping)
+- ONNX models (arbitrary ML models inside TD)
+- Ableton Live / OSC (bidirectional music software sync)
+- ElevenLabs Sound Generation API (AI sound FX in TD)
+- RunwayML (video generation fed by TD textures)
+- GLSL shaders (custom real-time visual effects)
+- Volumetric TOPs (3D texture processing, new in 2025)
+- Audio reactivity via audioAnalysis COMP + CHOPs
+
+## TouchDesigner knowledge required
+
+Operator families:
+- TOPs: 2D image/texture operations (visual output)
+- CHOPs: channel data — audio, motion, animation, control signals
+- SOPs: 3D geometry — points, polygons, particles
+- DATs: text, tables, Python scripts, web API responses
+- MATs: materials for 3D rendering
+- COMPs: components — containers, UI, engines
+
+Key APIs:
+- Banana API / iTRAP: RESTful HTTP on port 29980
+  Endpoints: GET /op, POST /op/set, POST /op/create,
+  POST /op/connect, POST /python/exec
+- Web Server DAT: custom HTTP server inside TD on port 9980
+- Python API: op(), me, par, CHOP channels, TOP pixels
+
+## Code quality requirements
+
+- Full error handling with descriptive messages
+- Connection retry logic (TD might not be running)
+- Type hints throughout
+- Async where possible for performance
+- Modular structure: server.py, bridge.py, tools/, utils/
+- Comprehensive logging
+
+## Deliverables
+
+1. mcp_server.py — main MCP server entry point
+2. td_bridge.py — Banana API HTTP client
+3. tools/ — one file per tool category
+4. SETUP.md — step by step installation guide
+5. SOP.md — Standard Operating Procedure for using the agent
+6. CLAUDE.md — context file for Claude Code sessions
+7. requirements.txt — Python dependencies
+8. example_prompts.md — sample creative prompts to use with Claude
+
+## SOP Philosophy
+
+This is not just a remote control. Claude should:
+- Understand the artistic intent behind a description
+- Suggest the most professional TD architecture for that intent
+- Build complete networks, not just single operators
+- Explain what it built and why
+- Suggest improvements based on performance stats
+- Know cutting-edge techniques (StreamDiffusion, ONNX, GLSL)
+- Act as a senior TouchDesigner artist and creative technologist
+
+## Example interactions Francisco will have
+
+"Create an audio-reactive particle system that reacts to bass"
+"Set up StreamDiffusion with a prompt that matches my current mood"
+"Build a feedback loop between my synth and the visual output"
+"Make the visuals respond to detected human movement via camera"
+"Write a GLSL shader that creates temporal distortion effects"
+"Connect my Ableton session tempo to control particle emission rate"
+</pre>
+</div>
+<button onclick="
+const text = document.querySelector('pre').innerText;
+navigator.clipboard.writeText(text).then(()=>{
+  this.textContent='Copied!';
+  setTimeout(()=>this.textContent='Copy to clipboard',2000);
+});
+" style="margin-top:1rem;padding:8px 20px;background:var(--color-background-secondary);border:1px solid var(--color-border-secondary);border-radius:var(--border-radius-md);cursor:pointer;font-size:13px;color:var(--color-text-primary)">Copy to clipboard</button>
+</div>
